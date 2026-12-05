@@ -1,0 +1,4 @@
+{
+  "tabs": { "home": "ಮುಖಪುಟ", "leaderboard": "ಶ್ರೇಣಿ", "feed": "ಫೀಡ್", "events": "ಕಾರ್ಯಕ್ರಮಗಳು", "teams": "ತಂಡಗಳು" },
+  "common": { "login": "ಲಾಗಿನ್", "logout": "ಲಾಗ್ ಔಟ್", "language": "ಭಾಷೆ", "notifications": "ಅಧಿಸೂಚನೆಗಳು", "seeAll": "ಎಲ್ಲಾ ನೋಡಿ" }
+}

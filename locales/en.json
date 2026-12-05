@@ -1,0 +1,79 @@
+{
+  "app": { "name": "Campus Pro Hub", "tagline": "BITM Campus Innovation & Talent Hub", "motto": "Connect • Showcase • Grow" },
+  "tabs": { "home": "Home", "leaderboard": "Leaderboard", "feed": "Feed", "events": "Events", "teams": "Teams" },
+  "common": {
+    "seeAll": "See all", "back": "Back", "cancel": "Cancel", "save": "Save changes", "retry": "Try again",
+    "loading": "Loading…", "points": "{{count}} pts", "members": "{{count}}/{{max}} members", "sample": "Sample data",
+    "login": "Log in", "logout": "Log out", "language": "Language", "notifications": "Notifications", "profile": "Profile",
+    "search": "Search", "send": "Send", "like": "Like", "comment": "Comment", "share": "Share", "verified": "Verified",
+    "pending": "Pending", "rejected": "Rejected", "signInRequired": "Log in to continue", "error": "Something went wrong. Check your connection and try again."
+  },
+  "auth": {
+    "welcomeBack": "Welcome back", "loginSubtitle": "Log in with your BITM college email.",
+    "email": "College email", "emailHint": "3br25ai001@bitm.edu.in", "password": "Password", "passwordHint": "At least 8 characters",
+    "forgot": "Forgot password?", "noAccount": "New to Campus Pro Hub?", "createAccount": "Create account",
+    "haveAccount": "Already have an account?", "demo": "Explore with a demo account",
+    "signupTitle": "Create your account", "signupSubtitle": "Your USN, branch and year come from your college email.",
+    "fullName": "Full name", "fullNameHint": "As on your ID card", "confirmPassword": "Confirm password",
+    "detected": "Detected from your email", "usn": "USN", "branch": "Branch", "year": "Year {{year}} · Batch of {{grad}}",
+    "errEmail": "Use your college email, like 3br25ai001@bitm.edu.in.", "errPassword": "Password must be at least 8 characters.",
+    "errMatch": "Passwords don’t match.", "errName": "Enter your full name.",
+    "checkInbox": "Check your college inbox to verify your email, then log in.", "offline": "Live sign-in isn’t configured on this build. Use the demo account."
+  },
+  "onboarding": {
+    "skip": "Skip", "next": "Continue", "start": "Get started",
+    "s1Title": "Showcase every win", "s1Body": "Submit hackathon, sports and academic achievements with proof. Verified wins earn points.",
+    "s2Title": "Climb the leaderboard", "s2Body": "See where you stand in your branch and across BITM, junior and senior groups.",
+    "s3Title": "Build your team", "s3Body": "Find live events, team up with the right skills and chat in one place."
+  },
+  "home": {
+    "hello": "Hi, {{name}}", "guest": "Welcome to BITM", "stats": "Campus at a glance", "verifiedWins": "Verified wins",
+    "activeStudents": "Students", "openTeams": "Open teams", "upcoming": "Upcoming events", "topPerformers": "Top performers",
+    "latest": "Latest from the feed", "quick": "Quick actions", "submit": "Submit win", "alumni": "Hall of Fame", "reels": "Reels",
+    "credits": "Developed by the AI & ML Department (HOD: Dr. B. M. Vidyavathi), BITM · Built by Try 3 Cube: Mohammed Shaheer, Mohammed Shafi P, H M Sharan Kumar"
+  },
+  "leaderboard": {
+    "title": "Leaderboard", "overall": "Overall", "academic": "Academic", "hackathon": "Hackathon", "sports": "Sports",
+    "junior": "Juniors", "senior": "Seniors", "allBranches": "All branches", "rank": "Rank {{rank}}", "empty": "No verified records yet",
+    "emptyBody": "Rankings appear once achievements are verified.", "cgpa": "CGPA {{value}}", "score": "{{value}} score"
+  },
+  "feed": {
+    "title": "Feed", "reels": "Reels", "comments": "Comments", "addComment": "Add a comment…", "noComments": "No comments yet. Start the conversation.",
+    "featured": "Featured", "empty": "No posts yet", "emptyBody": "Wins posted by the department show up here.", "likes": "{{count}} likes"
+  },
+  "events": {
+    "title": "Events", "live": "Live", "past": "Past", "all": "All", "hackathons": "Hackathons", "sports": "Sports",
+    "register": "Register", "registered": "Interested", "deadline": "Apply by {{date}}", "online": "Online", "offline": "In person",
+    "interested": "{{count}} interested", "findTeam": "Find a team", "empty": "No events right now", "emptyBody": "New events are found every 6 hours."
+  },
+  "teams": {
+    "title": "Teams", "open": "Open teams", "mine": "My teams", "join": "Request to join", "requested": "Request sent",
+    "full": "Team full", "member": "You’re a member", "skills": "Skills needed", "members": "Members", "owner": "Owner",
+    "chat": "Open team chat", "message": "Message", "typeMessage": "Message your team…", "empty": "No open teams",
+    "emptyBody": "Create a team from an event to get started.", "event": "Event", "applyBy": "Apply by {{date}}",
+    "chatLocked": "Only team members can read the chat."
+  },
+  "profile": {
+    "me": "My profile", "edit": "Edit profile", "achievements": "Achievements", "noAchievements": "No achievements yet",
+    "noAchievementsBody": "Submit your first win to start earning points.", "about": "About", "skills": "Skills",
+    "links": "Links", "bio": "Bio", "mySubmissions": "My submissions", "rankOverall": "Overall rank", "score": "Score",
+    "wins": "Wins", "settings": "Settings", "mentorship": "Request mentorship", "mentorshipSent": "Request sent",
+    "alumni": "Alumni", "student": "Student", "saved": "Saved"
+  },
+  "submit": {
+    "title": "Submit achievement", "pillar": "Category", "eventName": "Event or exam name", "eventNameHint": "e.g. Smart India Hackathon 2026",
+    "date": "Date", "dateHint": "YYYY-MM-DD", "level": "Level", "result": "Result", "cgpa": "CGPA", "cgpaHint": "0 – 10",
+    "proof": "Certificate", "attach": "Attach certificate", "proofHint": "PDF, JPG, PNG or WebP · up to 5 MB", "link": "Event link (optional)",
+    "submit": "Submit for review", "submitted": "Submitted. An admin will review it soon.",
+    "college": "College", "state": "State", "national": "National",
+    "first": "1st", "second": "2nd", "third": "3rd", "participation": "Participated", "gold": "Gold", "silver": "Silver", "bronze": "Bronze",
+    "errName": "Enter the event name.", "errDate": "Use the format YYYY-MM-DD.", "errCgpa": "CGPA must be between 0 and 10.",
+    "errProof": "Attach your certificate.", "errChoice": "Choose a level and result."
+  },
+  "notifications": { "title": "Notifications", "markAll": "Mark all read", "empty": "You’re all caught up", "emptyBody": "Verifications, team requests and mentions show up here." },
+  "alumni": {
+    "title": "Alumni Hall of Fame", "subtitle": "Graduates who set the bar at BITM", "batch": "Batch of {{year}}",
+    "topWins": "Top achievements", "works": "{{job}} at {{company}}", "empty": "No alumni yet", "emptyBody": "Graduates with verified wins appear here every August.",
+    "searchHint": "Search by name or company"
+  }
+}

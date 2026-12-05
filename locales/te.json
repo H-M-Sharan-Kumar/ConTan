@@ -1,0 +1,4 @@
+{
+  "tabs": { "home": "హోమ్", "leaderboard": "లీడర్‌బోర్డ్", "feed": "ఫీడ్", "events": "ఈవెంట్లు", "teams": "జట్లు" },
+  "common": { "login": "లాగిన్", "logout": "లాగ్ అవుట్", "language": "భాష", "notifications": "నోటిఫికేషన్లు", "seeAll": "అన్నీ చూడండి" }
+}
