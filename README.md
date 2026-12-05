@@ -31,6 +31,8 @@ React Native + Expo (Expo Router, NativeWind) · Supabase (Postgres, Auth, Stora
 | `docs/03-team-plan.md` | Who builds what, timeline, Git rules, demo script |
 | `docs/04-pages-and-workflow.md` | Every screen, admin dashboard, end-to-end flow |
 | `docs/features/01..10-*.md` | One spec per feature |
+| `docs/BACKEND.md` | Backend architecture, setup, env vars, testing |
+| `docs/API.md` | API contract for frontend integration |
 | `CLAUDE.md` | Rules for AI coding assistants |
 
 ## Getting started
