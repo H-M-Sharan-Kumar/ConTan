@@ -29,10 +29,10 @@ export default function Login() {
     setErrors(e);
     if (e.email || e.password) return;
     setBusy(true);
-    const err = await signIn(email, password);
+    const { error: err, admin } = await signIn(email, password);
     setBusy(false);
     if (err) return setErrors({ form: err.startsWith('auth.') ? t(err) : err });
-    router.replace('/');
+    router.replace(admin ? '/admin' : '/');
   }
 
   return (
@@ -58,6 +58,7 @@ export default function Login() {
         <T v="callout" color={colors.textSecondary}>{t('auth.noAccount')}</T>
         <PlainButton compact label={t('auth.createAccount')} onPress={() => router.push('/signup')} />
       </View>
+      <PlainButton compact label="Explore the admin dashboard (demo HOD)" onPress={() => { startDemo(true); router.replace('/admin'); }} />
       <PlainButton compact label="Browse without an account" onPress={() => router.replace('/')} />
     </AuthShell>
   );

@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { Award, Bell, ChevronRight, LogOut, Pencil, Trophy, Upload } from 'lucide-react-native';
+import { Award, Bell, ChevronRight, LayoutDashboard, LogOut, Pencil, Trophy, Upload } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -16,7 +16,7 @@ export default function MyProfile() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const user = useRequireUser();
-  const { signOut, reloadUser, demo } = useSession();
+  const { signOut, reloadUser, demo, isAdmin } = useSession();
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState({ full_name: '', bio: '', skills: '', github_url: '', linkedin_url: '' });
   const [busy, setBusy] = useState(false);
@@ -55,6 +55,7 @@ export default function MyProfile() {
   }
   const verified = data.subs.filter((a) => a.status === 'verified').length;
   const rows = [
+    ...(isAdmin ? [{ label: 'Admin dashboard', Icon: LayoutDashboard, href: '/admin' }] as const : []),
     { label: t('submit.title'), Icon: Upload, href: '/submit' },
     { label: t('notifications.title'), Icon: Bell, href: '/notifications' },
     { label: t('alumni.title'), Icon: Award, href: '/alumni' },

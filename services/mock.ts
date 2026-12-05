@@ -142,3 +142,42 @@ export const alumni: Alumnus[] = [
     bio: 'Hardware hacker, IoT for agriculture.',
     top_achievements: [{ id: 'm-x6', pillar: 'hackathon', event_name: 'IEEE Hardware Hack', event_date: '2024-08-04', level: 'national', result: 'first', cgpa: null, points: 80 }] },
 ];
+
+// ---------- Admin (demo HOD) ----------
+export const hod: Profile = {
+  ...p('m-hod', 'Dr. B. M. Vidyavathi', '', 'AI', 2000, []), role: 'super_admin', usn: null, join_year: null, graduation_year: null,
+  bio: 'HOD, AI & ML Department', skills: [],
+};
+
+export const pendingAchievements = [
+  { id: 'm-q1', student_id: 'm-s4', pillar: 'hackathon' as const, event_name: 'Code for Karnataka 2026', event_date: '2026-11-22', level: 'state' as const, result: 'first' as const,
+    cgpa: null, points: null, status: 'pending' as const, proof_url: 'm-s4/cert.pdf', event_link: 'https://example.org/c4k', created_at: '2026-12-04T08:10:00Z',
+    student: { full_name: 'Meghana P', usn: '3BR24CD018', branch_code: 'CD' } },
+  { id: 'm-q2', student_id: 'm-s5', pillar: 'sports' as const, event_name: 'VTU Zonal Football', event_date: '2026-11-28', level: 'state' as const, result: 'silver' as const,
+    cgpa: null, points: null, status: 'pending' as const, proof_url: 'm-s5/cert.jpg', event_link: null, created_at: '2026-12-04T12:40:00Z',
+    student: { full_name: 'Vikram Reddy', usn: '3BR24ME022', branch_code: 'ME' } },
+  { id: 'm-q3', student_id: 'm-s6', pillar: 'academic' as const, event_name: 'Semester 2 CGPA', event_date: '2026-08-01', level: null, result: null,
+    cgpa: 9.2, points: null, status: 'pending' as const, proof_url: 'm-s6/marks.pdf', event_link: null, created_at: '2026-12-05T06:00:00Z',
+    student: { full_name: 'Sneha Kulkarni', usn: '3BR25AI003', branch_code: 'AI' } },
+];
+
+export const pendingEvents: CampusEvent[] = [
+  { id: 'm-pe1', title: 'Hack Bengaluru Winter 2027', type: 'hackathon', mode: 'offline', location: 'Bengaluru', state: 'Karnataka',
+    start_date: '2027-01-30', end_date: '2027-01-31', registration_deadline: '2027-01-20', url: 'https://example.org/hbw',
+    description: 'Found by the Event Discovery Agent. 24-hour open-innovation hackathon.', is_past: false, interested_count: 0, interested: false },
+  { id: 'm-pe2', title: 'Inter-university Badminton Open', type: 'sports', mode: 'offline', location: 'Mysuru', state: 'Karnataka',
+    start_date: '2027-02-10', end_date: null, registration_deadline: '2027-01-31', url: 'https://example.org/badminton',
+    description: 'Found by the Event Discovery Agent. Singles and doubles.', is_past: false, interested_count: 0, interested: false },
+];
+
+export const activity = [
+  { id: 'm-ac1', admin_name: 'Prof. Ravi K', action: 'verified_achievement', target_type: 'achievement', created_at: '2026-12-04T09:00:00Z' },
+  { id: 'm-ac2', admin_name: 'Dr. B. M. Vidyavathi', action: 'created_post', target_type: 'feed_post', created_at: '2026-12-03T10:00:00Z' },
+  { id: 'm-ac3', admin_name: 'Prof. Ravi K', action: 'rejected_achievement', target_type: 'achievement', created_at: '2026-12-02T15:30:00Z' },
+  { id: 'm-ac4', admin_name: 'Dr. B. M. Vidyavathi', action: 'approved_event', target_type: 'event', created_at: '2026-12-01T07:00:00Z' },
+];
+
+export const admins = [
+  { id: 'm-hod', full_name: 'Dr. B. M. Vidyavathi', college_email: 'hod.demo@bitm.edu.in', role: 'super_admin' as const },
+  { id: 'm-ad1', full_name: 'Prof. Ravi K', college_email: 'ravi.k@bitm.edu.in', role: 'admin' as const },
+];
