@@ -198,7 +198,7 @@ export function TeamCard({ team }: { team: Team }) {
   return (
     <Card onPress={() => router.push(`/teams/${team.id}`)} label={team.title} style={{ gap: space.sm }}>
       <View style={[st.meta, { justifyContent: 'space-between' }]}>
-        <Chip tone={team.status === 'open' ? 'success' : 'neutral'} label={team.status === 'open' ? t('teams.open') : t('teams.full')} />
+        <Chip tone={team.status === 'open' ? 'success' : 'neutral'} label={team.status === 'open' ? t('teams.statusOpen') : t('teams.full')} />
         <T v="footnote" color={colors.textTertiary}>{t('common.members', { count: team.members.length, max: team.max_members })}</T>
       </View>
       <T v="title2">{team.title}</T>

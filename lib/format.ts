@@ -16,7 +16,7 @@ export function timeAgo(iso: string, now = Date.now()) {
 }
 
 export const initials = (name: string) =>
-  name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join('') || '?';
+  name.split(/\s+/).filter((w) => /^\p{L}/u.test(w)).slice(0, 2).map((w) => w[0]!.toUpperCase()).join('') || '?';
 
 export const COLLEGE_EMAIL = /^[1-4][a-z]{2}\d{2}[a-z]{2}\d{3}@bitm\.edu\.in$/i;
 export const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;

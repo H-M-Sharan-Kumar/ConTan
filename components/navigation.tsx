@@ -35,7 +35,7 @@ export function AppHeader() {
         <View style={st.mark}><GraduationCap size={20} color="#fff" strokeWidth={2.2} /></View>
         <View style={{ flexShrink: 1 }}>
           <T v="headline" numberOfLines={1}>{t('app.name')}</T>
-          <T v="caption" color={colors.textTertiary} numberOfLines={1}>BITM · {t('app.motto')}</T>
+          <T v="caption" color={colors.textTertiary} numberOfLines={1}>{t('app.motto')}</T>
         </View>
       </View>
       <View style={st.actions}>

@@ -51,8 +51,9 @@ export const achievements: Achievement[] = [
   { id: 'm-a6', student_id: 'm-s1', pillar: 'academic', event_name: 'Semester 5 CGPA', event_date: '2026-07-30', level: null, result: null, cgpa: 9.1, points: null, status: 'verified' },
 ];
 
-const SAMPLE_VIDEO = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
-const SAMPLE_VIDEO_2 = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4';
+// shortcut: CC0 sample clips from MDN stand in for real feed-media uploads until the department posts videos.
+const SAMPLE_VIDEO = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
+const SAMPLE_VIDEO_2 = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm';
 
 export const posts: Post[] = [
   { id: 'm-p1', author_name: 'AI & ML Department', is_pinned: true, created_at: '2026-12-03T10:00:00Z', likes: 128, liked: false,
@@ -62,7 +63,7 @@ export const posts: Post[] = [
     comments: [{ id: 'm-c1', author: 'Rahul Verma', body: 'Huge! Congrats team 🎉', created_at: '2026-12-03T11:00:00Z' }] },
   { id: 'm-p2', author_name: 'Sports Committee', is_pinned: false, created_at: '2026-12-01T16:30:00Z', likes: 86, liked: false,
     body: 'Karthik S wins gold in the 400 m at the VTU state athletics meet. Watch the final stretch.',
-    media: [{ type: 'video', path: 'sprint', url: SAMPLE_VIDEO, duration: 15 }],
+    media: [{ type: 'video', path: 'sprint', url: SAMPLE_VIDEO, duration: 5 }],
     tags: [{ id: 'm-s3', full_name: 'Karthik S' }], comments: [] },
   { id: 'm-p3', author_name: 'Placement Cell', is_pinned: false, created_at: '2026-11-28T09:15:00Z', likes: 54, liked: true,
     body: 'Highlights from HackBITM 3.0: 42 teams, 24 hours, one campus.',
@@ -70,7 +71,7 @@ export const posts: Post[] = [
     tags: [], comments: [] },
   { id: 'm-p4', author_name: 'Sports Committee', is_pinned: false, created_at: '2026-11-25T18:00:00Z', likes: 41, liked: false,
     body: 'BITM football team qualifies for the VTU zonal finals.',
-    media: [{ type: 'video', path: 'football', url: SAMPLE_VIDEO_2, duration: 15 }],
+    media: [{ type: 'video', path: 'football', url: SAMPLE_VIDEO_2, duration: 5 }],
     tags: [{ id: 'm-s5', full_name: 'Vikram Reddy' }], comments: [] },
 ];
 

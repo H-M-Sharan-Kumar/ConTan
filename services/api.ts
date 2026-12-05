@@ -45,7 +45,7 @@ export async function parseCollegeEmail(email: string) {
 
 // ---------- Home ----------
 export async function getStats(): Promise<Stats> {
-  const fallback = () => ({ verified: 186, students: 1240, openTeams: mock.teams.filter((t) => t.status === 'open').length, upcoming: mock.events.filter((e) => !e.is_past).length });
+  const fallback = () => ({ verified: mock.achievements.filter((a) => a.status === 'verified').length, students: mock.students.length, openTeams: mock.teams.filter((t) => t.status === 'open').length, upcoming: mock.events.filter((e) => !e.is_past).length });
   if (!live()) return fallback();
   try {
     const c = (q: PromiseLike<{ count: number | null }>) => Promise.resolve(q).then((r) => r.count ?? 0);

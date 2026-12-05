@@ -23,12 +23,12 @@ export function VideoPlayer({ url, active = true, fill, style }: { url: string; 
 
   return (
     <View style={[fill ? StyleSheet.absoluteFill : st.frame, style]}>
-      <VideoView player={player} style={StyleSheet.absoluteFill} contentFit={fill ? 'cover' : 'contain'} nativeControls={false} />
+      <VideoView player={player} style={[StyleSheet.absoluteFill, { width: '100%', height: '100%' }]} contentFit={fill ? 'cover' : 'contain'} nativeControls={false} />
       <Pressable accessibilityRole="button" accessibilityLabel={isPlaying ? 'Pause video' : 'Play video'} style={StyleSheet.absoluteFill}
         onPress={() => (isPlaying ? player.pause() : player.play())}>
         {!isPlaying && <View style={st.center}><View style={st.bigPlay}><Play size={30} color="#fff" fill="#fff" /></View></View>}
       </Pressable>
-      <View style={[st.controls, fill && { bottom: 120 }]}>
+      <View style={[st.controls, fill && { bottom: undefined, top: 100, left: undefined, right: space.lg }]}>
         <Pressable accessibilityRole="button" accessibilityLabel={isPlaying ? 'Pause video' : 'Play video'} style={st.ctrl}
           onPress={() => (isPlaying ? player.pause() : player.play())}>
           {isPlaying ? <Pause size={18} color="#fff" fill="#fff" /> : <Play size={18} color="#fff" fill="#fff" />}

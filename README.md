@@ -42,6 +42,7 @@ cp .env.example .env          # fill EXPO_PUBLIC_* values (ask the team privatel
 npm install
 npx expo start                # scan the QR with Expo Go; press w for web
 ```
+No account yet? On Login tap **Explore with a demo account**: it uses sample data that stays on the device. Public screens show sample data while the live database is empty.
 
 ## Build and share
 ```bash

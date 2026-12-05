@@ -47,7 +47,7 @@
     "interested": "{{count}} interested", "findTeam": "Find a team", "empty": "No events right now", "emptyBody": "New events are found every 6 hours."
   },
   "teams": {
-    "title": "Teams", "open": "Open teams", "mine": "My teams", "join": "Request to join", "requested": "Request sent",
+    "title": "Teams", "open": "Open teams", "statusOpen": "Open", "mine": "My teams", "join": "Request to join", "requested": "Request sent",
     "full": "Team full", "member": "You’re a member", "skills": "Skills needed", "members": "Members", "owner": "Owner",
     "chat": "Open team chat", "message": "Message", "typeMessage": "Message your team…", "empty": "No open teams",
     "emptyBody": "Create a team from an event to get started.", "event": "Event", "applyBy": "Apply by {{date}}",

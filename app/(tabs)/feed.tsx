@@ -6,20 +6,9 @@ import { EmptyState, LoadingState, Screen } from '@/components/basics';
 import { FeedPost } from '@/components/media';
 import { Card, T } from '@/components/ui';
 import { colors, radius, space } from '@/constants/theme';
-import { useSession } from '@/lib/session';
 import { useLoad } from '@/lib/useLoad';
-import { getPosts, setLike } from '@/services/api';
-import type { Post } from '@/services/types';
-
-export function useLikeToggle(posts: Post[] | null, setPosts: (p: Post[]) => void) {
-  const { user } = useSession();
-  const router = useRouter();
-  return async (post: Post) => {
-    if (!user) return router.push('/login');
-    setPosts((posts ?? []).map((p) => (p.id === post.id ? { ...p, liked: !p.liked, likes: p.likes + (p.liked ? -1 : 1) } : p)));
-    await setLike(post, !post.liked).catch(() => setPosts(posts ?? []));
-  };
-}
+import { useLikeToggle } from '@/lib/useLikeToggle';
+import { getPosts } from '@/services/api';
 
 export default function Feed() {
   const { t } = useTranslation();

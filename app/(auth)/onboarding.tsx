@@ -34,6 +34,7 @@ export default function Onboarding() {
       </View>
       <FlatList
         ref={list}
+        style={{ flex: 1 }}
         data={SLIDES}
         horizontal
         pagingEnabled
