@@ -1,0 +1,33 @@
+# Supabase CLI config (local stack + function settings). Unlisted settings use CLI defaults.
+project_id = "campus-pro-hub"
+
+[api]
+schemas = ["public"]
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[auth]
+site_url = "http://localhost:8081"
+additional_redirect_urls = ["exp://**", "http://localhost:8081/**"]
+enable_signup = true
+minimum_password_length = 8
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+
+[storage]
+file_size_limit = "50MiB"
+
+# chat is open to visitors and discover-events is called by pg_cron:
+# both authenticate inside the function instead of at the gateway.
+[functions.chat]
+verify_jwt = false
+
+[functions.discover-events]
+verify_jwt = false
+
+[functions.create-admin]
+verify_jwt = true
