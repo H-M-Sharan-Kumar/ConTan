@@ -100,25 +100,41 @@ RPCs: `parse_college_email`, `find_duplicate_achievement`, `respond_join_request
 | `CRON_SECRET` | function secret **and** Vault secret `cron_secret` | authenticates the pg_cron call |
 | `COLLEGE_EMAIL_DOMAIN` | informational. The database reads `app_settings.college_email_domain` | change it with an `update app_settings` |
 
-## Going live (once credentials exist)
+## Live project
 
-No Supabase project for this app exists yet (the connected account only has two unrelated, inactive projects).
+| | |
+| --- | --- |
+| Project | `campus-pro-hub` · ref `ntyeipgsrobttyikbcdu` · ap-south-1 (Mumbai) · free plan |
+| URL | `https://ntyeipgsrobttyikbcdu.supabase.co` |
+| Anon key | Supabase dashboard → Project Settings → API (also in the local, gitignored `.env`) |
+
+Deployed on 2026-12-05: migrations 01–08, the storage buckets, both cron jobs (`alumni-rollover`, `discover-events`), the Edge Functions `chat`, `discover-events` and `create-admin`, and `app_settings.discover_events_url`.
+Smoke-tested live: public reads, the signup preview RPC, Gmail signup rejected, anon writes and internal RPCs blocked, and the function error contract.
+
+**Still to do (needs the owner):**
+1. Set the function secrets (the dashboard → Edge Functions → Secrets, or the CLI):
+   `npx supabase secrets set --project-ref ntyeipgsrobttyikbcdu OPENROUTER_API_KEY=… OPENROUTER_MODEL=… OPENROUTER_FALLBACK_MODEL=… TAVILY_API_KEY=… CRON_SECRET=…`
+   Until these are set, `chat` returns 503 `assistant_unavailable` and `discover-events` returns 503 `not_configured`.
+2. Store the same CRON_SECRET for pg_cron (SQL editor): `select vault.create_secret('<CRON_SECRET>', 'cron_secret');`
+3. Create the HOD account. This was not seeded, because the seed's shared demo password would be public in this repo:
+   Dashboard → Authentication → Add user (the HOD's email and a private password, auto-confirm). Then in the SQL editor:
+   `update auth.users set raw_app_meta_data = raw_app_meta_data || '{"role":"super_admin"}' where email = '<hod email>';`
+   `update public.profiles set role = 'super_admin' where college_email = '<hod email>';`
+   The HOD then creates admins from the app (`create-admin`).
+4. Optional demo data: run `supabase/seed.sql` in the SQL editor. **Change the demo password in it first**, since the repo is public and the seed includes a super admin.
+5. Auth → URL configuration: set the Site URL to the deployed web app (`PROJECT_URL`).
+
+Migration history note: the migrations were applied through the Supabase MCP, so the remote version numbers differ from the file names. Before using `supabase db push` on this project, run `supabase migration repair` (or keep using `apply_migration`).
+
+## Setting up a fresh project
 
 ```bash
-npx supabase login
 npx supabase link --project-ref <ref>
-npx supabase db push                      # applies supabase/migrations
-psql "$DATABASE_URL" -f supabase/seed.sql # demo data (optional)
+npx supabase db push
 npx supabase secrets set OPENROUTER_API_KEY=… OPENROUTER_MODEL=… OPENROUTER_FALLBACK_MODEL=… TAVILY_API_KEY=… CRON_SECRET=…
 npx supabase functions deploy chat discover-events create-admin
 ```
-Then in the SQL editor:
-```sql
-insert into public.app_settings values ('discover_events_url', 'https://<ref>.supabase.co/functions/v1/discover-events');
-select vault.create_secret('<same CRON_SECRET>', 'cron_secret');
-```
-Dashboard: Auth → URL configuration (Site URL = `PROJECT_URL`). Leave "Confirm email" on.
-Local alternative: `npx supabase start` (needs Docker) runs everything, including the seed.
+Then set `app_settings.discover_events_url` and the Vault `cron_secret`, as above. For local development, `npx supabase start` (needs Docker) runs everything, including the seed.
 
 ## Testing
 
@@ -141,7 +157,7 @@ Password for all accounts: `CampusPro@2026`. HOD `hod@bitm.edu.in`, Admin `admin
 
 | Done | Pending / not in backend scope |
 | --- | --- |
-| Schema, RLS, storage, cron migrations | Creating the Supabase project and applying migrations (needs credentials) |
+| Schema, RLS, storage, cron migrations | Function secrets, HOD account, Vault cron secret (see Live project) |
 | Auth rules (college email, USN, roles), admin creation | Sign in with Microsoft (optional in the docs; the trigger already enforces the domain for any provider) |
 | Achievements, verification, scoring, leaderboards, champions | Confirming the unconfirmed branch codes (data only: `branch_codes`) |
 | Feed, events, teams, mentorship, notifications | Push notifications (out of scope) |
