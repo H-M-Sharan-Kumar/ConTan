@@ -44,6 +44,14 @@ test('signup: client cannot self-assign admin via user metadata', async () => {
   assert.equal((await db.query('select role from profiles where id = $1', [id])).rows[0].role, 'student');
 });
 
+test('signup: allowlisted staff email gets its role; table hidden from clients', async () => {
+  await assert.rejects(signup('principal@bitm.edu.in'), /not a valid USN/);
+  await db.query(`insert into staff_roles (email, role) values ('principal@bitm.edu.in', 'super_admin')`);
+  const { rows: [{ id }] } = await signup('Principal@BITM.edu.in', 'Principal');
+  assert.equal((await db.query('select role from profiles where id = $1', [id])).rows[0].role, 'super_admin');
+  await assert.rejects(as(db, id, 'select * from staff_roles'), /permission denied/);
+});
+
 test('profiles: students cannot change role, branch or alumni flags; admins can', async () => {
   await assert.rejects(as(db, JUNIOR, `update profiles set role = 'admin' where id = $1`, [JUNIOR]), /super admin/);
   await assert.rejects(as(db, JUNIOR, `update profiles set branch_code = 'CS' where id = $1`, [JUNIOR]), /Only admins/);

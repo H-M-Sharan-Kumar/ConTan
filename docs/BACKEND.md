@@ -83,6 +83,7 @@ Enums: `user_role, pillar, event_level, result_type, review_status, event_type, 
 | `notifications`, `admin_activity` | Written by triggers and functions only |
 | `chat_usage` | Service role only (rate limit) |
 | `app_settings` | `college_email_domain`, `discover_events_url` |
+| `staff_roles` | email → admin/super_admin allowlist used at signup. Service role / SQL editor only |
 
 Views: `profiles_view`, `leaderboard_scores`, `branch_champions`, `alumni_hall_of_fame`, `events_feed`. All are `security_invoker`, so RLS still applies.
 RPCs: `parse_college_email`, `find_duplicate_achievement`, `respond_join_request`, `suggest_teammates`, `respond_mentorship`. Service-only: `chat_rate_limit_hit`, `run_alumni_rollover`.
@@ -116,11 +117,11 @@ Smoke-tested live: public reads, the signup preview RPC, Gmail signup rejected, 
    `npx supabase secrets set --project-ref ntyeipgsrobttyikbcdu OPENROUTER_API_KEY=… OPENROUTER_MODEL=… OPENROUTER_FALLBACK_MODEL=… TAVILY_API_KEY=… CRON_SECRET=…`
    Until these are set, `chat` returns 503 `assistant_unavailable` and `discover-events` returns 503 `not_configured`.
 2. Store the same CRON_SECRET for pg_cron (SQL editor): `select vault.create_secret('<CRON_SECRET>', 'cron_secret');`
-3. Create the HOD account. This was not seeded, because the seed's shared demo password would be public in this repo:
-   Dashboard → Authentication → Add user (the HOD's email and a private password, auto-confirm). Then in the SQL editor:
-   `update auth.users set raw_app_meta_data = raw_app_meta_data || '{"role":"super_admin"}' where email = '<hod email>';`
-   `update public.profiles set role = 'super_admin' where college_email = '<hod email>';`
-   The HOD then creates admins from the app (`create-admin`).
+3. Create the HOD account. This was not seeded, because the seed's shared demo password would be public in this repo.
+   Staff emails are not USNs, so first allowlist the email (SQL editor):
+   `insert into public.staff_roles (email, role) values ('<hod email, lowercase>', 'super_admin');`
+   Then go to Dashboard → Authentication → Users → **Invite user** with that email. The HOD sets their own password from the invite link.
+   The HOD then creates admins from the app (`create-admin`). Admins can also be allowlisted the same way, with role `admin`.
 4. Optional demo data: run `supabase/seed.sql` in the SQL editor. **Change the demo password in it first**, since the repo is public and the seed includes a super admin.
 5. Auth → URL configuration: set the Site URL to the deployed web app (`PROJECT_URL`).
 
