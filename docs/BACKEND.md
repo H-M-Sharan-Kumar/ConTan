@@ -105,16 +105,16 @@ RPCs: `parse_college_email`, `find_duplicate_achievement`, `respond_join_request
 
 | | |
 | --- | --- |
-| Project | `campus-pro-hub` · ref `ntyeipgsrobttyikbcdu` · ap-south-1 (Mumbai) · free plan |
-| URL | `https://ntyeipgsrobttyikbcdu.supabase.co` |
-| Anon key | Supabase dashboard → Project Settings → API (also in the local, gitignored `.env`) |
+| Project | `campus-pro` · ref `pjwtcpmudrgfiljmxzcj` · ap-southeast-1 (Singapore) · free plan |
+| URL | `https://pjwtcpmudrgfiljmxzcj.supabase.co` |
+| Publishable key | Supabase dashboard → Project Settings → API keys (also in the local, gitignored `.env`) |
 
-Deployed on 2026-12-05: migrations 01–08, the storage buckets, both cron jobs (`alumni-rollover`, `discover-events`), the Edge Functions `chat`, `discover-events` and `create-admin`, and `app_settings.discover_events_url`.
+Deployed on 2026-12-05: migrations 01–09, the storage buckets, both cron jobs (`alumni-rollover`, `discover-events`), the Edge Functions `chat`, `discover-events` and `create-admin`, and `app_settings.discover_events_url`.
 Smoke-tested live: public reads, the signup preview RPC, Gmail signup rejected, anon writes and internal RPCs blocked, and the function error contract.
 
 **Still to do (needs the owner):**
 1. Set the function secrets (the dashboard → Edge Functions → Secrets, or the CLI):
-   `npx supabase secrets set --project-ref ntyeipgsrobttyikbcdu OPENROUTER_API_KEY=… OPENROUTER_MODEL=… OPENROUTER_FALLBACK_MODEL=… TAVILY_API_KEY=… CRON_SECRET=…`
+   `npx supabase secrets set --project-ref pjwtcpmudrgfiljmxzcj OPENROUTER_API_KEY=… OPENROUTER_MODEL=… OPENROUTER_FALLBACK_MODEL=… TAVILY_API_KEY=… CRON_SECRET=…`
    Until these are set, `chat` returns 503 `assistant_unavailable` and `discover-events` returns 503 `not_configured`.
 2. Store the same CRON_SECRET for pg_cron (SQL editor): `select vault.create_secret('<CRON_SECRET>', 'cron_secret');`
 3. Create the HOD account. This was not seeded, because the seed's shared demo password would be public in this repo.
